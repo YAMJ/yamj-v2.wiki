@@ -1,12 +1,8 @@
 # How to use .NFO files to enhance MovieJukebox's lookup
 
-# Contents
+## Purpose of .NFO files
 
-<wiki:toc max_depth="2" />
-
-# Purpose of .NFO files
-
-!MovieJukebox uses .NFO files to specifically identify which movie title is associated with a given movie file.   This can be helpful when IMDB incorrectly selects a movie other than the one you want.
+MovieJukebox uses .NFO files to specifically identify which movie title is associated with a given movie file.   This can be helpful when IMDB incorrectly selects a movie other than the one you want.
 
 It is also useful for overriding movie details by using the XBMC xml nfo file layout, as specified at the bottom of this page.
 
@@ -18,16 +14,16 @@ When you update a NFO file for a video that has already been scanned by MovieJuk
 
 An NFO file is simply a plain text file that has an NFO extension instead of TXT. To create a file use any text editor such as Notepad in windows or vi in Linux.
 
-WARNING: If you are creating a NFO file in windows with notepad, ensure that notepad doesn't "helpfully" add a ".txt" extension to the file, otherwise it won't work.
+_WARNING_: If you are creating a NFO file in windows with notepad, ensure that notepad doesn't "helpfully" add a ".txt" extension to the file, otherwise it won't work.
 You can show the extensions by going to an explorer window, tools menu, folder options, clicking on the "view" tab and un-check the "Hide extensions for known file types"
 
-# Basic Usage
+## Basic Usage
 
-!MovieJukebox will automatically use a .NFO file if it finds one in the same directory with the *exact* same name as a movie but with a .NFO extension. 
+MovieJukebox will automatically use a NFO file if it finds one in the same directory with the *exact* same name as a movie but with a `.NFO` extension. 
 
 ## Example
 
-For instance if you had the file `twb_blood.mkv` for "There Will Be Blood" !MovieJukebox will try to search IMDB for a match, but in this case the closest match will be "Town Bloody Hall (1979)" which is clearly not what you want.   
+For instance if you had the file `twb_blood.mkv` for "There Will Be Blood", MovieJukebox will try to search IMDB for a match, but in this case the closest match will be "Town Bloody Hall (1979)" which is clearly not what you want.   
 
 In this case, create a file called "twb_blood.nfo".  Edit the file, and add the URL 
 ```
@@ -35,13 +31,13 @@ http://www.imdb.com/title/tt0469494/
 ```
 as the only content of the file.   
 
-You can then clear the movie specific files from the jukebox (twb_blood.html, twb_blood.jpg, twb_blood.png, twb_blood_small.jpg) and when MovieJukebox regenerates the files it will now use the link you have included in the .NFO file 
+The next time that you run MovieJukebox the new NFO file will take precedence and the movie inforamtion will be updated using the link you have included in the .NFO file 
 
 **Note:** The whole .NFO file will be searched for the IMDB reference URL so other, non-XML based, information can be stored in the file.  If you wish to use the XML format NFO file, do not mix and match with the URL format.
 
 ## Automatically Create NFO Files
 
-!MovieJukebox can automatically create the NFO files for you with the [filename.nfo.writeFiles](PropertiesConfiguration#filename.nfo.writeFiles) property.
+MovieJukebox can automatically create the NFO files for you with the [filename.nfo.writeFiles](PropertiesConfiguration#filename.nfo.writeFiles) property.
 
 Setting this to true, will create a NFO folder in your jukebox that contains NFO files for the movies that have been written.
 
@@ -49,7 +45,7 @@ Note: NFO files are only created for new videos. These NFO files are NOT used by
 
 -----
 
-# VIDEO_TS and !BluRay
+# VIDEO_TS and BluRay
 
 In the case of DVD folder structures containing a VIDEO_TS or BDMV folder the NFO file must either be at the same level as the top level movie folder or inside the movie folder itself. It **must** be named the same as the movie folder.
 
@@ -66,7 +62,7 @@ C:\Movies\Casino\BDMV\STREAM\movie.mt2s
 
 There are two places that you can save the NFO file. The first is in the `C:\Movies` folder and the second is in the `C:\Movies\Casino` folder.
 
-Either of these will work for both VIDEO_TS and !BluRay:
+Either of these will work for both VIDEO_TS and BluRay:
 ```
 C:\Movies\Casino.nfo
 C:\Movies\Casino\Casino.nfo
@@ -98,7 +94,7 @@ C:\TV\Series Name\Season 1\Season 1.NFO
 
 # Multi-Part Films
 
-If you have a film that is in two (or more) parts, then the easiest way for !MovieJukebox to pick this up is to name each part with a suffix of `[## Example
+If you have a film that is in two (or more) parts, then the easiest way for MovieJukebox to pick this up is to name each part with a suffix of `[## Example
 
 ```
 Movie [CD1](CDx]`).avi
@@ -381,5 +377,4 @@ Example:
 ```
 <?xml version="1.0" encoding="ISO 8859-2"?>
 <tvshow>
-...
 ```
