@@ -1,8 +1,4 @@
-# GPL License for YAMJ
-
-# License for YAMJ
-
-After the 1st January 2013 (r3424) YAMJ is now licensed under the GPL v3 licence.
+After the 1st January 2013 YAMJ is now licensed under the GPL v3 licence.
 
 # GPL v3
 
