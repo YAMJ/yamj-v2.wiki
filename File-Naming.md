@@ -2,44 +2,44 @@
 
 # Intro
 
-The aim of the !MovieJukebox file name parser is to extract as much information as possible from the video file names, which are commonly used. The idea is to process *almost* all of the usual naming conventions.
+The aim of the MovieJukebox file name parser is to extract as much information as possible from the video file names, which are commonly used. The idea is to process *almost* all of the usual naming conventions.
 
 The intention is that you will not normally have to rename files. 
 
-If you find that !MovieJukebox isn't recognising a video filename, then follow these guidelines and you should be able to eliminate the problem. However, in some cases, no amount of tweaking the filename will result in a correct match, in which case a [NFO file](NFO_Files) should be used.
+If you find that MovieJukebox isn't recognising a video filename, then follow these guidelines and you should be able to eliminate the problem. However, in some cases, no amount of tweaking the filename will result in a correct match, in which case a [NFO file](NFO_Files) should be used.
 
 # How does the file name parser work?
 
 ## Dividers
 
-To separate the different parts (called Tokens) of the filename !MovieJukebox has a concept of "dividers". These are characters that are used to seperate parts of the filename so that YAMJ can process them. Characters that can be used to seperate the filename parts are:
+To separate the different parts (called Tokens) of the filename MovieJukebox has a concept of "dividers". These are characters that are used to seperate parts of the filename so that YAMJ can process them. Characters that can be used to seperate the filename parts are:
 ```
 [()
 .
 _
 -
 ```
-The Braces and brackets "[](])()" are conceptually used to group items together and should not be used to group dissimilar parts of the filename or !MovieJukebox may not be able to understand the Token.
+The Braces and brackets `[](])()` are conceptually used to group items together and should not be used to group dissimilar parts of the filename or MovieJukebox may not be able to understand the Token.
 
 **Example of a wrong use**
-```
-Blade Runner[```
+````
+Blade Runner[1982_FRENCH_DVDRip].avi
+````
 
-!MovieJukebox will try to interpret "`[1982_FRENCH_DVDRip](1982_FRENCH_DVDRip].avi)`" as a single phrase and will fail. A better naming would be any of the following:
+MovieJukebox will try to interpret "`[1982_FRENCH_DVDRip]`" as a single phrase and will fail. A better naming would be any of the following:
 
 **Examples of correct use**
 ```
 Blade Runner.(1982).(FRENCH).(DVDRip).avi
-Blade Runner[Blade Runner_1982_FRENCH_DVDRip.avi
 ```
 
 ## The "-" Character
 
-The minus (-) character is a special character within !MovieJukebox file names. It denotes the end of the scanable file name and the start of the file or episode title. Anything after the "-" will *_NOT_* be used in determining the video name or other attributes and only used as the title for the video.
+The minus (-) character is a special character within MovieJukebox file names. It denotes the end of the scanable file name and the start of the file or episode title. Anything after the "-" will *_NOT_* be used in determining the video name or other attributes and only used as the title for the video.
 
 ## Cleaning
 
-As first step !MovieJukebox "removes" all redundant parts from file name (the file is not renamed, !MovieJukebox just works with name internally). The parts to be ignored are defined in the configuration file. See parameters: [PropertiesConfiguration#filename.scanner.skip.keywords Skip Keywords](1982]_FRENCH_DVDRip.avi) and [Version Keywords](PropertiesConfiguration#filename.movie.versions.keywords). Everything configured within these parameters is completely ignored by further processing. 
+As first step MovieJukebox "removes" all redundant parts from file name (the file is not renamed, MovieJukebox just works with name internally). The parts to be ignored are defined in the configuration file. See parameters: [PropertiesConfiguration#filename.scanner.skip.keywords Skip Keywords](1982]_FRENCH_DVDRip.avi) and [Version Keywords](PropertiesConfiguration#filename.movie.versions.keywords). Everything configured within these parameters is completely ignored by further processing. 
 
 All "removed" keywords are counted as a divider.
 
@@ -72,7 +72,7 @@ See [[Filename Language]] for more information.
 **Examples**
 ```
 Blade Runner (1982).FR.mkv
-Blade Runner [GER.mkv
+Blade Runner [GER].mkv
 Blade Runner (1982).SPANISH.mkv
 ```
 
@@ -82,17 +82,15 @@ See [MultiPartVIdeos](1982]) for information on how to name the videos with more
 
 # Episodes, Seasons
 
-See [# Boxed Sets
-
 See [[Boxed Sets]]
 
 # Trailers and other extras
 
-For trailers: See [Trailers#Trailers_Naming](TVSeriesNaming]).
+For trailers: See [[Trailers#Trailers_Naming](TVSeriesNaming]).
 
 **Examples**
 ```
-Blade Runner (1982) [[Bonus|- Title of the bonus]].mkv
+Blade Runner (1982) [Bonus- Title of the bonus].mkv
 ```
 
 # Movie IDs
