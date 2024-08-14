@@ -4,7 +4,7 @@ If the filename of the video contains any of the following tags it will be used 
 Note: The tags are case insensitive.
 
 <table>
-  <tr><td>**Source**</td><td>**Filename Tag Contains**</td></tr>
+  <tr><td><b>Source</b></td><td><b>Filename Tag Contains</b></td></tr>
   <tr><td>HDTV</td><td>HDTV, 720p, 1080p, 1080i</td></tr>
   <tr><td>PDTV</td><td>PDTV</td></tr>
   <tr><td>!BluRay</td><td>BLURAY, BDRIP, BLURAYRIP, BLU-RAY</td></tr>
